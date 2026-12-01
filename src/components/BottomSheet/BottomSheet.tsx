@@ -124,7 +124,7 @@ function BottomSheetTitle({
       <Text
         size="body2"
         weight="extrabold"
-        className={cn("block text-fg tracking-[-0.3px]", className)}
+        className={cn("block text-black dark:text-fg tracking-[-0.3px]", className)}
       >
         {children}
       </Text>
