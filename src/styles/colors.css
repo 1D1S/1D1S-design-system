@@ -59,6 +59,8 @@
   --color-info-soft: var(--info-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  /* 스켈레톤 조각 면(bg-skeleton) */
+  --color-skeleton: var(--skeleton);
 
   /* 카테고리 태그 — 글자 cat-* + 옅은 면 cat-*-soft. 옅은 면 위 글자 대비 4.5:1 이상. */
   --color-cat-book: var(--cat-book);
@@ -168,6 +170,13 @@
   /* 위험·오류. 브랜드 주황과 헷갈리지 않게 붉은 쪽으로 뺐다. 흰 면 위 5:1 이상. */
   --danger: #d92d20;
   --danger-soft: #fff0ee;
+  /* 자리표시 조각(Skeleton). 면이 한 장(흰색)이 된 뒤로 fill 은 펄스로 옅어지면 거의 안 보였다 —
+     한 단계 진한 line 을 쓴다(웹 colors.css 와 같다). */
+  --skeleton: var(--line);
+  /* 빈 화면 일러스트의 회색 선(EmptyState) — 몸통은 --fill, 포인트는 브랜드 주황. */
+  --ill: #c2c2c8;
+  /* SkeletonGhost 바탕 — 아래 내용을 가리는 페이지 면. */
+  --page-background: var(--bg);
 
   /* 카테고리 태그 — 운동·개발·건강은 브랜드 주황·ok 초록과 붙어 보이지 않게 옆으로 뺐다. */
   --cat-book: #1d5fd0;
@@ -323,6 +332,9 @@
   --info-soft: #1c2a42;
   --danger: #ff6b5e;
   --danger-soft: #3a2220;
+  --skeleton: var(--line);
+  --ill: #5f5f67;
+  --page-background: var(--bg);
 
   /* 카테고리 태그(다크) — 어두운 옅은 면 위 밝은 글자, 6.5:1 이상. */
   --cat-book: #8ab4ff;

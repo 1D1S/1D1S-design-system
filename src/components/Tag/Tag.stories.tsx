@@ -11,7 +11,7 @@ import {
   Music,
   Wallet,
 } from '../Icons';
-import { Tag } from './Tag';
+import { Chip, Tag } from './Tag';
 import { FilterChip } from './FilterChip';
 
 const meta: Meta<typeof Tag> = {
@@ -25,7 +25,7 @@ const meta: Meta<typeof Tag> = {
     },
     size: {
       control: 'select',
-      options: ['xs', 'sm', 'md', 'lg'],
+      options: ['xs', 'sm', 'md', 'lg', 'chip'],
     },
     pill: { control: 'boolean' },
   },
@@ -119,3 +119,28 @@ export const FilterChipSizes: StoryObj<typeof FilterChip> = {
     </div>
   ),
 };
+
+/** Chip — Tag(size="chip") 프리셋. 1D1S 웹 Chip 과 같은 모양(22 · r6 · 11 semibold). */
+export const Chips: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <Chip>개인</Chip>
+      <Chip tone="brand">진행 중</Chip>
+      <Chip tone="ok">완료</Chip>
+      <Chip tone="info">모집 중</Chip>
+      <Chip tone="danger">마감</Chip>
+    </div>
+  ),
+};
+
+/** 좁은 줄에서도 칩은 눌리지 않는다(shrink-0). */
+export const ChipsInTightRow: Story = {
+  render: () => (
+    <div className="flex w-48 items-center gap-1.5 overflow-hidden rounded-ui-sm bg-fill p-2">
+      <Chip tone="brand">진행 중</Chip>
+      <span className="truncate text-ui-xs text-sub">아주 긴 챌린지 제목이 옆에 붙는 경우</span>
+    </div>
+  ),
+};
+
+export const ChipsDark: Story = { ...Chips, globals: { theme: 'dark' } };

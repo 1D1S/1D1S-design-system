@@ -188,3 +188,101 @@
     animation: none !important;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+ * 1D1S 웹에서 옮겨 온 것(B2) — Skeleton · SkeletonGhost · EmptyState.
+ * 클래스 이름·값이 웹 animation.css 와 같다(겹쳐도 무해).
+ * ───────────────────────────────────────────────────────────── */
+
+/* Skeleton 펄스 */
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.skeleton-pulse {
+  animation: skeletonPulse 1.65s ease-in-out infinite;
+}
+
+/* 스켈레톤이 수십 개 모이는 화면(보드 첫 로드 등)에서는 개별 펄스가 각각
+   컴포지터 애니메이션이 된다 — 카드 스켈레톤 12장 × 11조각 = 132개 동시
+   애니메이션이 첫 화면의 가장 무거운 프레임이었다. 그룹 컨테이너에
+   data-skeleton-group 을 달면 자식 펄스를 전부 끄고 컨테이너 하나만
+   깜빡인다. 시각적으로 동일하고 비용은 1/n 이다. */
+[data-skeleton-group] {
+  animation: skeletonPulse 1.65s ease-in-out infinite;
+}
+
+[data-skeleton-group] .skeleton-pulse {
+  animation: none;
+}
+
+/* 그룹 안의 그룹은 깜빡이지 않는다 — 겹치면 투명도가 곱해져 안쪽만 더 흐려진다. */
+[data-skeleton-group] [data-skeleton-group] {
+  animation: none;
+}
+
+/* 자리만 잡고 깜빡이지 않는 스켈레톤.
+   route-level loading.tsx 처럼 "곧 실제 콘텐츠로 교체될" 단계에 쓴다.
+   상세 진입은 스켈레톤 → SSR 프리뷰 → 실화면 3단계라, 첫 단계가 펄스하면
+   사용자에게는 로딩이 아니라 화면이 번쩍이는 것으로 읽힌다(실기 피드백).
+   컨테이너와 자손 펄스를 모두 끈다. */
+[data-skeleton-static],
+[data-skeleton-static] [data-skeleton-group],
+[data-skeleton-static] .skeleton-pulse {
+  animation: none;
+}
+
+/* SkeletonGhost — 스켈레톤→내용 크로스페이드 */
+.skeleton-ghost {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  pointer-events: none;
+  /* 페이지 바탕으로 칠해 아래 내용을 완전히 가린다 — 안 칠하면 스켈레톤 조각 사이로 내용이 비친다. */
+  background-color: var(--page-background);
+  /* 녹기는 내용이 그려진 다음 프레임에 data-out 으로 시작한다(SkeletonGhost) — CSS 지연은 긴 첫 프레임에 먹혀
+     중간부터 보였다. 투명도만 바꾸고(합성기에서 돈다) 제 레이어로 올려, 아래 내용을 다시 그리지 않는다. */
+  opacity: 1;
+  will-change: opacity;
+  transition: opacity 240ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.skeleton-ghost[data-out] {
+  opacity: 0;
+}
+/* 내용은 처음부터 불투명 — 위의 고스트가 가리다 녹는다. 반투명에서 올리면 바탕이 비친다(위). */
+.swap-in {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-ghost {
+    display: none;
+  }
+}
+
+/* EmptyState 일러스트 플로팅 */
+@keyframes emptyFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.empty-float {
+  will-change: transform;
+  animation: emptyFloat 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty-float {
+    animation: none;
+  }
+}
