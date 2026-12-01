@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.4.0](https://github.com/1D1S/1D1S-design-system/compare/v3.3.0...v3.4.0) (2026-12-01)
+
+
+### Features
+
+* **B1:** 다이얼로그·시트·CTA 플랫 — Button size="cta"·Dialog 프리셋·BottomSheetAction, 판 bg-bg 다크 결함 수정 [minor] ([d9a425a](https://github.com/1D1S/1D1S-design-system/commit/d9a425a847b316ceb030eb1decd9b4652bbbe032))
+
+
+### Bug Fixes
+
+* **B1:** 시트 제목 라이트 픽셀 불변 — text-black dark:text-fg, 라이트 불변 테스트 ([00120bc](https://github.com/1D1S/1D1S-design-system/commit/00120bca898ee4c4e87a4f6c2121b6edfb2f858d))
+
 ## [3.3.0](https://github.com/1D1S/1D1S-design-system/compare/v3.2.0...v3.3.0) (2026-12-01)
 
 
