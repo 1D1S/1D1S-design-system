@@ -7,6 +7,7 @@ import {
   BottomSheetFooter,
   BottomSheetTitle,
   BottomSheetClose,
+  BottomSheetAction,
 } from "./BottomSheet";
 import { Button } from "../Button";
 import { Icon } from "../Icons/Icon";
@@ -84,4 +85,32 @@ export const Options: Story = {
       </BottomSheetContent>
     </BottomSheet>
   ),
+};
+
+/** 시트 동작 줄 — 52 · 아이콘 뒤 14 · 15 medium · 눌림 r12 면. 위험 동작은 tone="danger". */
+function ActionsSheet() {
+  return (
+    <BottomSheet defaultOpen>
+      <BottomSheetTrigger asChild>
+        <Button variant="secondary">동작 시트</Button>
+      </BottomSheetTrigger>
+      <BottomSheetContent showClose>
+        <BottomSheetHeader>
+          <BottomSheetTitle>일지 옵션</BottomSheetTitle>
+        </BottomSheetHeader>
+        <BottomSheetAction icon={<Icon name="PencilLine" size={20} />}>수정하기</BottomSheetAction>
+        <BottomSheetAction icon={<Icon name="Plane" size={20} />}>공유하기</BottomSheetAction>
+        <BottomSheetAction tone="danger" icon={<Icon name="Flag" size={20} />}>
+          신고하기
+        </BottomSheetAction>
+      </BottomSheetContent>
+    </BottomSheet>
+  );
+}
+
+export const Actions: Story = { render: () => <ActionsSheet /> };
+
+export const ActionsDark: Story = {
+  globals: { theme: "dark" },
+  render: () => <ActionsSheet />,
 };

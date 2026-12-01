@@ -1,5 +1,6 @@
 export {
   BottomSheet,
+  BottomSheetAction,
   BottomSheetTrigger,
   BottomSheetPortal,
   BottomSheetClose,
@@ -10,4 +11,4 @@ export {
   BottomSheetTitle,
   BottomSheetDescription,
 } from "./BottomSheet";
-export type { BottomSheetContentProps } from "./BottomSheet";
+export type { BottomSheetContentProps, BottomSheetActionProps } from "./BottomSheet";

@@ -7,6 +7,7 @@ import {
   DialogBody,
   DialogFooter,
   DialogTitle,
+  DialogDescription,
   DialogClose,
   ConfirmDialog,
 } from "./Dialog";
@@ -156,5 +157,64 @@ export const ConfirmMint: Story = {
     >
       <Button variant="soft">완료 다이얼로그</Button>
     </ConfirmDialog>
+  ),
+};
+
+/** 플랫 프리셋(opt-in) — 제목 18 · 설명 15 · 윗줄 없는 푸터 · 52 CTA. 웹 확인창 모양. */
+function FlatPresetDialog() {
+  return (
+    <Dialog defaultOpen>
+      <DialogTrigger asChild>
+        <Button>플랫 확인창</Button>
+      </DialogTrigger>
+      <DialogContent size="sm" showClose={false}>
+        <DialogHeader className="flex-col items-start gap-2">
+          <DialogTitle size="heading">챌린지에서 나갈까요?</DialogTitle>
+          <DialogDescription size="body">
+            지금까지 쓴 일지는 남지만 스트릭은 초기화돼요.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter variant="bare">
+          <DialogClose asChild>
+            <Button size="cta" variant="secondary" className="flex-1">
+              취소
+            </Button>
+          </DialogClose>
+          <Button size="cta" variant="danger" className="flex-1">
+            나가기
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export const FlatPreset: Story = { render: () => <FlatPresetDialog /> };
+
+export const FlatPresetDark: Story = {
+  globals: { theme: "dark" },
+  render: () => <FlatPresetDialog />,
+};
+
+export const DefaultDark: Story = {
+  globals: { theme: "dark" },
+  render: () => (
+    <Dialog defaultOpen>
+      <DialogTrigger asChild>
+        <Button>기본 (dark)</Button>
+      </DialogTrigger>
+      <DialogContent size="sm">
+        <DialogHeader>
+          <DialogTitle>알림 설정</DialogTitle>
+        </DialogHeader>
+        <DialogBody>매일 아침 9시에 챌린지 알림을 받을 수 있어요.</DialogBody>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="secondary">취소</Button>
+          </DialogClose>
+          <Button>저장</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   ),
 };

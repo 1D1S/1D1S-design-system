@@ -62,6 +62,12 @@ TextField · Select(`size="sm"|"default"`) · DatePicker(`size`) · Dropdown · 
 입력형 컨트롤은 모두 플랫(채움 `bg-fill`, 선 없음, 열림·포커스만 `border-brand`). 새 컨트롤도 이 눈금을 따른다.
 Select 아이템은 글자 크기를 갖지 않는다 — 선택값이 트리거로 복제되므로 트리거가 크기를 정한다.
 
+### 다이얼로그·시트·CTA (B1, 3.4.0~)
+- 결함 수정은 **기본값**: Dialog·ConfirmDialog·BottomSheet 판 `bg-bg`, BottomSheetTitle `text-fg`, 닫기 버튼 시맨틱(`bg-fill`·`text-sub`). 라이트는 같은 색이다 — 예외는 시트 제목 `#111`→`#1f1f1f`(웹 fg) 한 곳.
+- 플랫 모양은 **opt-in**: `Button size="cta"`(52 · r14 · 15 bold · break-keep; secondary hover 는 DS 기본 회색) ·
+  `DialogTitle size="heading"`(18) · `DialogDescription size="body"`(15) · `DialogFooter variant="bare"` ·
+  `BottomSheetAction`(`tone="danger"`, 웹 `SHEET_ROW`). 웹 `dialogStyles.ts` 상수가 이것들로 바뀐다.
+
 ### 토큰 2층 구조
 1. **브랜드 램프** (`colors.css`): `--main-*`, `--gray-*`, `--mint-*`, `green/blue/red/sky/purple`,
    `--brand*`, `--accent`, `--frozen`, `--fixed-white/black`. ← 앱 정합 대상(위 ⚠️).
