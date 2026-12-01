@@ -37,7 +37,7 @@ const dialogContentVariants = cva(
   cn(
     "fixed top-[50%] left-[50%] z-50 flex flex-col",
     "w-[calc(100%-2rem)] max-w-[92vw] -translate-x-1/2 -translate-y-1/2",
-    "rounded-4 bg-white shadow-xl",
+    "rounded-4 bg-bg shadow-xl",
     "overflow-hidden",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
     "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -83,7 +83,7 @@ function DialogContent({
           <DialogPrimitive.Close
             className={cn(
               "absolute top-4 right-4 flex h-7 w-7 items-center justify-center",
-              "rounded-2 bg-gray-100 text-gray-700 transition-colors",
+              "rounded-2 bg-fill text-gray-700 transition-colors",
               "hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30",
             )}
           >
@@ -126,16 +126,23 @@ function DialogBody({
   );
 }
 
+export interface DialogFooterProps extends React.ComponentProps<"div"> {
+  /** `bare` — 윗줄 없이 면에 바로 얹는 짧은 확인창 푸터(px-5 pt-1 pb-5 · gap-2). 기본은 윗줄 있는 푸터. */
+  variant?: "default" | "bare";
+}
+
 function DialogFooter({
   className,
+  variant = "default",
   ...props
-}: React.ComponentProps<"div">): React.ReactElement {
+}: DialogFooterProps): React.ReactElement {
   return (
     <div
       className={cn(
         // 플랫: 면은 한 장 — 회색 띠 없이 1px 선 하나로만 본문과 가른다(긴 폼의 스크롤 경계). 선이 필요 없는
-        // 짧은 확인창은 border-t-0 으로 끈다.
-        "flex justify-end gap-2 border-t border-line px-5 py-3.5",
+        // 짧은 확인창은 variant="bare".
+        "flex justify-end gap-2 px-5",
+        variant === "bare" ? "pt-1 pb-5" : "border-t border-line py-3.5",
         className,
       )}
       {...props}
@@ -143,33 +150,49 @@ function DialogFooter({
   );
 }
 
+export interface DialogTitleProps
+  extends React.ComponentProps<typeof DialogPrimitive.Title> {
+  /** `heading` — 18(text-ui-heading). 기본은 16. */
+  size?: "default" | "heading";
+}
+
 function DialogTitle({
   className,
   children,
+  size = "default",
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Title>): React.ReactElement {
+}: DialogTitleProps): React.ReactElement {
   return (
     <DialogPrimitive.Title asChild {...props}>
-      <Text size="body2" weight="extrabold" className={cn("text-fg tracking-[-0.02em]", className)}>
+      <Text
+        size="body2"
+        weight="extrabold"
+        className={cn("text-fg tracking-[-0.02em]", size === "heading" && "text-ui-heading", className)}
+      >
         {children}
       </Text>
     </DialogPrimitive.Title>
   );
 }
 
+export interface DialogDescriptionProps
+  extends React.ComponentProps<typeof DialogPrimitive.Description> {
+  /** `body` — 15(text-ui-lg). 기본은 14. */
+  size?: "default" | "body";
+}
+
 function DialogDescription({
   className,
   children,
+  size = "default",
   ...props
-}: React.ComponentProps<
-  typeof DialogPrimitive.Description
->): React.ReactElement {
+}: DialogDescriptionProps): React.ReactElement {
   return (
     <DialogPrimitive.Description asChild {...props}>
       <Text
         size="caption2"
         weight="regular"
-        className={cn("text-sub leading-[1.55]", className)}
+        className={cn("text-sub leading-[1.55]", size === "body" && "text-ui-lg", className)}
       >
         {children}
       </Text>
@@ -248,7 +271,7 @@ function ConfirmDialog({
         <DialogPrimitive.Content
           className={cn(
             "fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2",
-            "w-[360px] max-w-[92vw] rounded-4 bg-white px-5 pt-6 pb-5 text-center",
+            "w-[360px] max-w-[92vw] rounded-4 bg-bg px-5 pt-6 pb-5 text-center",
             "shadow-xl",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",

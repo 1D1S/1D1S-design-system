@@ -13,7 +13,7 @@ const meta: Meta<typeof Button> = {
     },
     size: {
       control: 'select',
-      options: ['xs', 'sm', 'md', 'lg', 'xl', 'icon'],
+      options: ['xs', 'sm', 'md', 'lg', 'xl', 'cta', 'icon', 'icon-sm'],
     },
     pill: { control: 'boolean' },
     fullWidth: { control: 'boolean' },
@@ -94,4 +94,35 @@ export const IconOnly: Story = {
 
 export const Disabled: Story = {
   args: { variant: 'primary', size: 'md', children: 'Disabled', disabled: true },
+};
+
+/** 화면 하단·다이얼로그 주 동작 — 52 · r14 · 15 bold. 좁은 폭에서 낱말 단위로 줄바꿈. */
+function CtaRow() {
+  return (
+    <div className="flex w-[320px] flex-col gap-2">
+      <Button size="cta" fullWidth>
+        챌린지 시작하기
+      </Button>
+      <div className="flex gap-2">
+        <Button size="cta" variant="secondary" className="flex-1">
+          취소
+        </Button>
+        <Button size="cta" variant="danger" className="flex-1">
+          삭제
+        </Button>
+      </div>
+      <div className="w-[140px]">
+        <Button size="cta" fullWidth>
+          챌린지 확인하기
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export const Cta: Story = { render: () => <CtaRow /> };
+
+export const CtaDark: Story = {
+  globals: { theme: 'dark' },
+  render: () => <CtaRow />,
 };

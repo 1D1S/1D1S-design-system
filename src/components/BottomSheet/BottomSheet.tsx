@@ -52,7 +52,7 @@ function BottomSheetContent({
       <BottomSheetOverlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed z-50 bg-white",
+          "fixed z-50 bg-bg",
           "rounded-4 shadow-up",
           "px-5 pt-2.5 pb-4",
           "max-h-[85dvh] overflow-y-auto",
@@ -81,8 +81,8 @@ function BottomSheetContent({
             aria-label="닫기"
             className={cn(
               "absolute right-3 top-3 inline-flex size-8 items-center justify-center rounded-full",
-              "text-gray-500 transition-colors duration-200",
-              "hover:bg-gray-100 hover:text-gray-900",
+              "text-sub transition-colors duration-200",
+              "hover:bg-fill hover:text-fg",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30",
             )}
           >
@@ -124,7 +124,7 @@ function BottomSheetTitle({
       <Text
         size="body2"
         weight="extrabold"
-        className={cn("block text-black tracking-[-0.3px]", className)}
+        className={cn("block text-fg tracking-[-0.3px]", className)}
       >
         {children}
       </Text>
@@ -152,8 +152,42 @@ function BottomSheetDescription({
   );
 }
 
+export interface BottomSheetActionProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** 라벨 앞 아이콘(20 권장) */
+  icon?: React.ReactNode;
+  /** `danger` — 삭제·신고·차단 같은 되돌리기 어려운 동작 */
+  tone?: "default" | "danger";
+}
+
+/** 시트의 동작 한 줄 — 높이 52 · 아이콘 뒤 14 · 15 medium · 줄 사이 선 없음 · 눌림은 r12 면. */
+function BottomSheetAction({
+  icon,
+  tone = "default",
+  className,
+  children,
+  ...props
+}: BottomSheetActionProps): React.ReactElement {
+  return (
+    <button
+      type="button"
+      className={cn(
+        "rounded-ui-xl text-ui-lg flex min-h-[52px] w-full items-center gap-3.5",
+        "border-0 bg-transparent px-1 text-left font-medium transition-colors active:bg-fill",
+        tone === "danger" ? "text-danger" : "text-fg",
+        className,
+      )}
+      {...props}
+    >
+      {icon}
+      {children}
+    </button>
+  );
+}
+
 export {
   BottomSheet,
+  BottomSheetAction,
   BottomSheetTrigger,
   BottomSheetPortal,
   BottomSheetClose,

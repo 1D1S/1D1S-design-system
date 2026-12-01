@@ -32,6 +32,8 @@ const buttonVariants = cva(baseClasses, {
       xl: "h-[54px] px-6",
       icon: "h-10 w-10 p-0",
       "icon-sm": "h-8 w-8 p-0",
+      // 화면 하단·다이얼로그의 주 동작. 좁은 폰에서 두 줄이 되면 낱말 사이에서 끊는다.
+      cta: "h-[52px] px-5 break-keep",
     },
     pill: {
       true: "rounded-full",
@@ -42,6 +44,10 @@ const buttonVariants = cva(baseClasses, {
       false: "",
     },
   },
+  compoundVariants: [
+    // pill(false) 의 rounded-2.5 보다 뒤에 붙어야 이긴다 — size 쪽에 두면 진다.
+    { size: "cta", pill: false, class: "rounded-ui-2xl" },
+  ],
   defaultVariants: {
     variant: "primary",
     size: "md",
@@ -58,7 +64,13 @@ const labelStyleMap = {
   xl: { size: "body2", weight: "extrabold" },
   icon: { size: "caption2", weight: "extrabold" },
   "icon-sm": { size: "caption3", weight: "extrabold" },
+  // 크기는 아래 labelClass 의 text-ui-lg(15)가 덮는다.
+  cta: { size: "caption2", weight: "bold" },
 } as const;
+
+/** Text 의 크기 이름에 없는 눈금 — cta 는 15(text-ui-lg). */
+const labelClass = (size: keyof typeof labelStyleMap): string | undefined =>
+  size === "cta" ? "text-ui-lg" : undefined;
 
 export interface ButtonProps
   extends Omit<React.ComponentProps<"button">, "size">,
@@ -75,7 +87,7 @@ export interface ButtonProps
  * Button v3
  *
  * @param variant `primary` (default) · `secondary` · `soft` · `ghost` · `danger`
- * @param size `xs` · `sm`(32) · `md`(40, default) · `lg` · `xl` · `icon`(40) · `icon-sm`(32)
+ * @param size `xs` · `sm`(32) · `md`(40, default) · `lg` · `xl` · `cta`(52 · r14 · 15 bold) · `icon`(40) · `icon-sm`(32)
  * @param asChild 자식(예: next/link)을 버튼 모양으로. iconLeft/iconRight 는 자식 안에 들어간다.
  * @param pill 둥근 알약형 (rounded-full)
  * @param fullWidth 부모 너비 100%
@@ -116,7 +128,7 @@ export function Button({
         data-slot="button"
         className={cn(
           buttonVariants({ variant, size, pill, fullWidth }),
-          !isIcon && textVariants(labelStyleMap[resolvedSize]),
+          !isIcon && textVariants({ ...labelStyleMap[resolvedSize], className: labelClass(resolvedSize) }),
           className,
         )}
         aria-disabled={disabled || undefined}
@@ -143,6 +155,7 @@ export function Button({
         <Text
           size={labelStyleMap[resolvedSize].size}
           weight={labelStyleMap[resolvedSize].weight}
+          className={labelClass(resolvedSize)}
         >
           {children}
         </Text>

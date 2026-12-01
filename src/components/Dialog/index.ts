@@ -12,4 +12,11 @@ export {
   DialogDescription,
   ConfirmDialog,
 } from "./Dialog";
-export type { DialogContentProps, ConfirmDialogProps, ConfirmTone } from "./Dialog";
+export type {
+  DialogContentProps,
+  DialogTitleProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  ConfirmDialogProps,
+  ConfirmTone,
+} from "./Dialog";
