@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.3.0](https://github.com/1D1S/1D1S-design-system/compare/v3.2.0...v3.3.0) (2026-12-01)
+
+
+### Features
+
+* **B2:** 웹 공용 컴포넌트 이식 — EmptyState·Skeleton(+Ghost/Swap)·Spinner·MetaList·Chip·FilterPill [minor] ([e045ac1](https://github.com/1D1S/1D1S-design-system/commit/e045ac112c00e8aaa10aad8aff5f5731bb3f5f8c))
+
 ## [3.2.0](https://github.com/1D1S/1D1S-design-system/compare/v3.1.1...v3.2.0) (2026-11-28)
 
 
