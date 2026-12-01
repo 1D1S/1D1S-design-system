@@ -45,9 +45,16 @@ src/
 ```
 
 - 컴포넌트 목록은 **`src/components/index.ts` 가 정본**. README 의 목록은 낡았으니 믿지 말 것.
-- 현재 51개 컴포넌트 / 52개 스토리.
+- 현재 56개 컴포넌트 폴더 / 57개 스토리.
 - 새 컴포넌트 추가 = 폴더 3파일 + `components/index.ts` 에 export 한 줄.
   (서브패스 진입점·`dist` 미러링·`verify-exports` 가 자동으로 따라온다.)
+
+### 웹에서 옮겨 온 공용 컴포넌트 (B2, 3.3.0~)
+1D1S 웹이 자체로 갖고 있던 것을 **웹 소스 그대로** 옮겼다(웹은 import 만 바꾼다). 고칠 땐 웹과 같은 모양을 유지한다.
+- `EmptyState`(일러스트 13종·`compact`·`animate`) · `Skeleton`/`SkeletonLine` · `SkeletonGhost`/`SkeletonReveal`/`SkeletonSwap`(+`useSawSkeleton`·`useFirstScreenRows`·`SkeletonFallbackMark`) · `Spinner`(신규 — 웹 인라인 링 14곳의 공용판) · `MetaList` · `Chip`(= `Tag size="chip"` 프리셋) · `FilterPill`.
+- 토큰 `--skeleton`(`bg-skeleton`)·`--ill`·`--page-background`, 애니메이션 `skeleton-pulse`·`[data-skeleton-group]`·`[data-skeleton-static]`·`.skeleton-ghost`·`.empty-float` — 이름·값이 웹과 같다.
+- 펄스 위상 맞춤(MutationObserver)은 모듈 최상위가 아니라 `Skeleton`·`SkeletonGhost` 첫 마운트 때 켠다(`Skeleton/alignPulses.ts`, 패키지 밖으로 export 안 함) — DS 를 import 만 하는 앱에서 관찰자가 돌지 않게.
+- ⚠️ **`FilterChip` ≠ `FilterPill`.** `FilterChip`(Tag 폴더, `active`·`size`, 주황 채움)은 예전부터 있던 공개 API 라 그대로 둔다 — 같은 이름으로 바꾸면 breaking([major])이다. 웹의 플랫 필터 알약은 `FilterPill`(`selected`, 높이 36, 선택 `bg-fg`).
 
 ### 컨트롤 높이 눈금 (3.2.0~)
 한 줄에 섞여 놓이는 컨트롤은 같은 높이·글자 크기를 쓴다: **sm 32px·12px / 기본(md) 40px·14px**.
@@ -71,7 +78,7 @@ Select 아이템은 글자 크기를 갖지 않는다 — 선택값이 트리거
 | `pnpm storybook` | 로컬 Storybook (6006). `.claude/launch.json` 의 preview 도 이걸 띄움 |
 | `pnpm build` | Storybook 정적 빌드 (Vercel 배포용) |
 | `pnpm build:lib` | 라이브러리 빌드: `vite build` → CSS 번들 → `verify-exports.mjs` |
-| `pnpm test` | **브라우저 테스트만** (`*.browser.test.tsx`, vitest 브라우저 모드, chromium+webkit). jsdom 이 못 흉내내는 모달/포탈/포커스용 — DatePicker 다이얼로그·Heatmap backgrounds 회귀. 처음엔 `pnpm exec playwright install chromium webkit` 필요. **CI 는 테스트를 돌리지 않는다**(auto-release 는 build 만) — 머지 전 로컬에서 돌릴 것 |
+| `pnpm test` | **브라우저 테스트만** (`*.browser.test.tsx`, vitest 브라우저 모드, chromium+webkit). jsdom 이 못 흉내내는 모달/포탈/포커스용 — DatePicker 다이얼로그·Heatmap backgrounds·Button asChild·EmptyState compact·MetaList·Chip tone·SkeletonSwap·펄스 위상 맞춤 회귀. 처음엔 `pnpm exec playwright install chromium webkit` 필요. **CI 는 테스트를 돌리지 않는다**(auto-release 는 build 만) — 머지 전 로컬에서 돌릴 것 |
 | `pnpm lint` / `pnpm type-check` | eslint / `tsc --noEmit` |
 
 빌드 핵심(건드리기 전 `vite.config.ts` 주석 읽기):
