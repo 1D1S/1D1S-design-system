@@ -117,9 +117,11 @@ test('BottomSheet — 판 bg-bg · 제목 text-fg · 닫기 시맨틱', () => {
   )
   const sheet = document.querySelector('[role="dialog"]')!
   expect(classes(sheet)).toContain('bg-bg')
+  // 라이트 픽셀 불변: 제목은 라이트에서 예전 text-black(#111) 그대로, 다크만 fg.
   const title = classes(byAria(sheet, 'aria-labelledby'))
-  expect(title).toContain('text-fg')
-  expect(title).not.toContain('text-black')
+  expect(title).toContain('text-black')
+  expect(title).toContain('dark:text-fg')
+  expect(title).not.toContain('text-fg')
   const close = classes(sheet.querySelector('button[aria-label="닫기"]'))
   for (const c of ['text-sub', 'hover:bg-fill', 'hover:text-fg']) expect(close).toContain(c)
 })
@@ -140,4 +142,23 @@ test('BottomSheetAction — 클라 SHEET_ROW 모양 · tone', () => {
   expect(classes(b)).toContain('text-danger')
   expect(classes(b)).not.toContain('text-fg')
   expect(classes(b)).toContain('extra')
+})
+
+// 라이트 픽셀 불변 — 기본값에서 바뀐 클래스는 라이트 값이 같은 것끼리만 바뀌었다(white=bg #fff · gray-100=fill · gray-500=sub · gray-900=fg).
+// 라이트 값이 다른 토큰으로 바뀌면 여기서 걸린다.
+test('라이트 불변 — Dialog 닫기 글자는 text-gray-700 그대로, 판·닫기 면은 같은 값 토큰', () => {
+  render(
+    <Dialog open>
+      <DialogContent>
+        <DialogTitle>제목</DialogTitle>
+      </DialogContent>
+    </Dialog>,
+  )
+  const dialog = document.querySelector('[role="dialog"]')!
+  const btns = dialog.querySelectorAll('button')
+  const close = btns[btns.length - 1]
+  const c = classes(close)
+  expect(c).toContain('text-gray-700')
+  expect(c).toContain('bg-fill')
+  expect(c).not.toContain('text-sub')
 })
